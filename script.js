@@ -22,6 +22,31 @@ function saveCart() {
         "cafeteriaCart",
         JSON.stringify(cart)
     );
+
+    updateCartCount();
+}
+
+function updateCartCount() {
+    const cartLink = document.querySelector(
+        'nav a[href="cart.html"]'
+    );
+
+    if (!cartLink) return;
+
+    let counter = cartLink.querySelector(".cart-count");
+
+    if (!counter) {
+        counter = document.createElement("span");
+        counter.className = "cart-count";
+        cartLink.appendChild(counter);
+    }
+
+    const totalItems = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    counter.textContent = totalItems;
 }
 
 // =====================================
@@ -414,8 +439,10 @@ function setupCheckout() {
 
 document.addEventListener("DOMContentLoaded", function() {
 
+    // Load food menu
     loadFoods();
 
+    // Search functionality
     const searchInput =
         document.getElementById("searchInput");
 
@@ -426,14 +453,22 @@ document.addEventListener("DOMContentLoaded", function() {
         );
     }
 
+    // Display shopping cart
     displayCart();
+
+    // Display checkout summary
     displayCheckout();
 
+    // Setup checkout form
     setupCheckout();
+
+    // Update shopping cart counter
+    updateCartCount();
 
 });
 
 // MAKE FUNCTIONS AVAILABLE TO HTML BUTTONS
+
 window.filterFood = filterFood;
 window.addToCart = addToCart;
 window.changeQuantity = changeQuantity;
