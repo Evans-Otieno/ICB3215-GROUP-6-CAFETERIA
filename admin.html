@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Group 6 Cafeteria</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.admin-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    color: #172554;
+    border-radius: 14px;
+}
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+.stat-card {
+    padding: 20px;
+    background: #eaf0f8;
+    border-radius: 10px;
+    text-align: center;
+}
+.stat-card h2 { margin: 5px; }
+.order-card {
+    border: 1px solid #ddd;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+.order-card select {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+}
+.admin-button {
+    padding: 10px 15px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>GROUP 6 CAFETERIA</h1>
+<p>Administration Dashboard</p>
+<nav>
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="cart.html">My Cart</a>
+<a href="checkout.html">Checkout</a>
+<a href="track-order.html">Track Order</a>
+<a href="admin.html">Admin</a>
+</nav>
+</header>
+
+<main class="admin-container">
+
+<h2>Admin Dashboard</h2>
+<p>Manage customer orders and food preparation.</p>
+
+<div class="dashboard-stats">
+<div class="stat-card">
+<h3>Total Orders</h3>
+<h2 id="totalOrders">0</h2>
+</div>
+
+<div class="stat-card">
+<h3>Received</h3>
+<h2 id="receivedOrders">0</h2>
+</div>
+
+<div class="stat-card">
+<h3>Preparing</h3>
+<h2 id="preparingOrders">0</h2>
+</div>
+
+<div class="stat-card">
+<h3>Ready</h3>
+<h2 id="readyOrders">0</h2>
+</div>
+
+<div class="stat-card">
+<h3>Collected</h3>
+<h2 id="collectedOrders">0</h2>
+</div>
+</div>
+
+<h2>Customer Orders</h2>
+
+<button class="admin-button" onclick="loadOrders()">
+Refresh Orders
+</button>
+
+<div id="ordersList"></div>
+
+</main>
+
+<footer>
+<p>Group 6 Cafeteria | JOOUST</p>
+</footer>
+
+<script>
+function loadOrders() {
+    const orders = JSON.parse(
+        localStorage.getItem("cafeteriaOrders") || "[]"
+    );
+
+    document.getElementById("totalOrders").textContent = orders.length;
+
+    const counts = {
+        Received: 0,
+        Preparing: 0,
+        Ready: 0,
+        Collected: 0
+    };
+
+    orders.forEach(order => {
+        const status = order.orderStatus || "Received";
+        if (counts[status] !== undefined) {
+            counts[status]++;
+        }
+    });
+
+    document.getElementById("receivedOrders").textContent = counts.Received;
+    document.getElementById("preparingOrders").textContent = counts.Preparing;
+    document.getElementById("readyOrders").textContent = counts.Ready;
+    document.getElementById("collectedOrders").textContent = counts.Collected;
+
+    const ordersList = document.getElementById("ordersList");
+
+    if (orders.length === 0) {
+        ordersList.innerHTML =
+            '<div class="empty-message">No customer orders yet.</div>';
+        return;
+    }
+
+    ordersList.innerHTML = orders.slice().reverse().map(order => {
+        const status = order.orderStatus || "Received";
+
+        const items = (order.items || []).map(item =>
+            `${escapeHTML(item.name)} x ${Number(item.quantity) || 1}`
+        ).join(", ");
+
+        return `
+        <div class="order-card">
+            <h3>Order: ${escapeHTML(order.orderNumber)}</h3>
+            <p><strong>Customer:</strong> ${escapeHTML(order.customerName)}</p>
+            <p><strong>Phone:</strong> ${escapeHTML(order.customerPhone)}</p>
+            <p><strong>Items:</strong> ${items}</p>
+            <p><strong>Total:</strong> KSh ${Number(order.total).toLocaleString()}</p>
+            <p><strong>Payment:</strong> ${escapeHTML(order.paymentStatus || "Unknown")}</p>
+            <p><strong>Date:</strong> ${escapeHTML(order.orderDate || "")}</p>
+
+            <label>Update Order Status:</label><br>
+
+            <select id="status-${escapeHTML(order.orderNumber)}">
+                <option value="Received" ${status === "Received" ? "selected" : ""}>Received</option>
+                <option value="Preparing" ${status === "Preparing" ? "selected" : ""}>Preparing</option>
+                <option value="Ready" ${status === "Ready" ? "selected" : ""}>Ready</option>
+                <option value="Collected" ${status === "Collected" ? "selected" : ""}>Collected</option>
+            </select>
+
+            <button class="admin-button"
+                onclick="updateStatus('${escapeHTML(order.orderNumber)}')">
+                Save Status
+            </button>
+        </div>`;
+    }).join("");
+}
+
+function updateStatus(orderNumber) {
+    const orders = JSON.parse(
+        localStorage.getItem("cafeteriaOrders") || "[]"
+    );
+
+    const order = orders.find(item => item.orderNumber === orderNumber);
+
+    if (!order) {
+        alert("Order not found.");
+        return;
+    }
+
+    const select = document.getElementById("status-" + orderNumber);
+    order.orderStatus = select.value;
+
+    localStorage.setItem("cafeteriaOrders", JSON.stringify(orders));
+
+    alert("Order status updated successfully!");
+    loadOrders();
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>
