@@ -16,7 +16,7 @@
   {"id":15,"name":"Bhajia","price":100,"category":"Snacks","image":"images/bhajia.jpg"},
   {"id":16,"name":"Chips","price":120,"category":"Fast Food","image":"images/chips.jpg"},
   {"id":17,"name":"Beef Burger","price":250,"category":"Fast Food","image":"images/beef-burger.jpg"},
-  {"id":18,"name":"Smokie Roll","price":40,"category":"Snacks","image":"images/smokie.jpg"},
+  {"id":18,"name":"Smokie Roll","price":40,"category":"Snacks","image":"images/smokie-roll.jpg"}
   {"id":19,"name":"Doughnut","price":150,"category":"Fast Food","image":"images/sausage-snack.jpg"},
   {"id":20,"name":"Ice Cream","price":30,"category":"Snacks","image":"images/boiled-eggs.jpg"},
   {"id":21,"name":"Fruit Salad","price":100,"category":"Snacks","image":"images/fruit-salad.jpg"},
