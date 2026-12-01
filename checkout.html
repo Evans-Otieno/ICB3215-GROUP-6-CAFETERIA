@@ -1,216 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout | Group 6 Cafeteria</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Group 6 Cafeteria</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        .checkout-container {
-            max-width: 650px;
-            margin: 30px auto;
-            padding: 25px;
-            background: white;
-            color: #172554;
-            border-radius: 12px;
-        }
-
-        .checkout-container input {
-            width: 100%;
-            padding: 13px;
-            margin: 8px 0 18px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-
-        .pay-button {
-            width: 100%;
-            padding: 14px;
-            background: #168849;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .mpesa-box {
-            display: none;
-            margin-top: 25px;
-            padding: 20px;
-            border: 2px solid #168849;
-            border-radius: 12px;
-            text-align: center;
-            background: #f0fff5;
-        }
-
-        .mpesa-title {
-            color: #168849;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        .success-message {
-            display: none;
-            padding: 18px;
-            margin-top: 20px;
-            background: #e7f8ed;
-            border-radius: 8px;
-            color: #176b36;
-        }
-
-        .demo-note {
-            font-size: 13px;
-            color: #777;
-        }
-    </style>
+<style>
+.checkout-container {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    color: #172554;
+    border-radius: 14px;
+}
+.checkout-container input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+.checkout-button {
+    width: 100%;
+    padding: 14px;
+    background: #172554;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+.success-box {
+    display: none;
+    background: #dcfce7;
+    color: #166534;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.mpesa-box {
+    display: none;
+    background: #f1f5f9;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.track-link {
+    display: inline-block;
+    padding: 12px 18px;
+    margin-top: 15px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>GROUP 6 CAFETERIA</h1>
-    <p>Complete Your Order</p>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="cart.html">My Cart</a>
-        <a href="checkout.html">Checkout</a>
-    </nav>
+<h1>GROUP 6 CAFETERIA</h1>
+<p>Complete Your Order</p>
+<nav>
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="cart.html">My Cart</a>
+<a href="checkout.html">Checkout</a>
+<a href="track-order.html">Track Order</a>
+</nav>
 </header>
 
-<main>
-<section class="checkout-container">
+<main class="checkout-container">
 
-    <h2>Customer Checkout</h2>
-    <p>Review your order and enter your details.</p>
+<h2>Checkout</h2>
 
-    <h3>Order Summary</h3>
-    <div id="checkoutItems"></div>
+<div id="checkoutForm">
+<h3>Your Order Summary</h3>
+<div id="orderItems"></div>
+<h3 id="totalAmount">Total: KSh 0</h3>
 
-    <h3>Total Amount: <span id="checkoutTotal">KSh 0</span></h3>
+<h3>Customer Details</h3>
 
-    <hr>
+<form id="customerForm">
+<input type="text" id="customerName"
+placeholder="Enter your full name" required>
 
-    <form id="checkoutForm">
+<input type="tel" id="customerPhone"
+placeholder="Enter M-Pesa number (07... or 01...)" required>
 
-        <h3>Customer Details</h3>
+<button type="submit" class="checkout-button">
+Continue to Payment
+</button>
+</form>
+</div>
 
-        <label>Full Name</label>
-        <input type="text" id="customerName"
-               placeholder="Enter your full name"
-               minlength="2" required>
+<div class="mpesa-box" id="mpesaBox">
+<h3>M-Pesa Payment</h3>
+<p>Payment simulation for demonstration purposes.</p>
+<p id="paymentDetails"></p>
 
-        <label>M-Pesa Phone Number</label>
-        <input type="tel" id="customerPhone"
-               placeholder="0712345678"
-               pattern="(07|01)[0-9]{8}"
-               title="Enter a valid Kenyan phone number"
-               required>
+<button class="checkout-button" onclick="completePayment()">
+Simulate Successful Payment
+</button>
 
-        <button type="submit" class="pay-button">
-            Place Order & Pay
-        </button>
+<button class="checkout-button" onclick="failPayment()">
+Cancel Payment
+</button>
+</div>
 
-    </form>
+<div class="success-box" id="successBox">
+<h2>Order Placed Successfully!</h2>
+<p>Your order has been recorded.</p>
+<h3 id="successOrderNumber"></h3>
+<p id="successTotal"></p>
+<p>Payment Status: DEMO SUCCESSFUL</p>
 
-    <div class="mpesa-box" id="mpesaBox">
-        <div class="mpesa-title">M-PESA</div>
-        <h3>Payment Request</h3>
+<a href="track-order.html" class="track-link">
+Track My Order
+</a>
 
-        <p id="paymentPhone"></p>
-        <h2 id="paymentAmount"></h2>
+<br><br>
+<a href="menu.html">Order More Food</a>
+</div>
 
-        <p>
-            A payment request has been sent to your phone.
-        </p>
-
-        <p class="demo-note">
-            DEMONSTRATION ONLY — No real money will be deducted.
-            Never enter your actual M-Pesa PIN here.
-        </p>
-
-        <button class="pay-button" type="button"
-                onclick="completePayment()">
-            Simulate Successful Payment
-        </button>
-
-        <button type="button" onclick="failPayment()"
-                style="margin-top:10px;padding:10px;">
-            Simulate Failed Payment
-        </button>
-    </div>
-
-    <div class="success-message" id="successMessage"></div>
-
-    <div style="margin-top:20px;">
-        <a href="cart.html">Back to Cart</a>
-    </div>
-
-</section>
 </main>
 
 <footer>
-    <p>&copy; 2026 Group 6 Cafeteria Food Ordering System.</p>
-    <p>Web Application Technologies</p>
+<p>Group 6 Cafeteria | JOOUST</p>
 </footer>
 
 <script>
-let cart = JSON.parse(
-    localStorage.getItem("cafeteriaCart") || "[]"
-);
-
+let cart = JSON.parse(localStorage.getItem("cafeteriaCart") || "[]");
 let currentOrder = null;
 
-function formatPrice(amount) {
-    return "KSh " + Number(amount).toLocaleString("en-KE");
-}
-
-function displayOrder() {
-    const items = document.getElementById("checkoutItems");
-    const totalElement = document.getElementById("checkoutTotal");
+function displayCart() {
+    const orderItems = document.getElementById("orderItems");
+    const totalAmount = document.getElementById("totalAmount");
 
     if (cart.length === 0) {
-        items.innerHTML = "<p>Your cart is empty. Please add food first.</p>";
-        totalElement.textContent = formatPrice(0);
+        orderItems.innerHTML = "<p>Your cart is empty. Please add food first.</p>";
+        totalAmount.textContent = "Total: KSh 0";
+        document.getElementById("customerForm").style.display = "none";
         return;
     }
 
     let total = 0;
 
-    items.innerHTML = cart.map(item => {
-        const subtotal = item.price * item.quantity;
+    orderItems.innerHTML = cart.map(item => {
+        const quantity = Number(item.quantity) || 1;
+        const subtotal = Number(item.price) * quantity;
         total += subtotal;
 
-        return `<p>${item.name} x ${item.quantity}
-        = ${formatPrice(subtotal)}</p>`;
+        return `<p>${item.name} x ${quantity} — KSh ${subtotal}</p>`;
     }).join("");
 
-    totalElement.textContent = formatPrice(total);
+    totalAmount.textContent = "Total: KSh " + total;
 }
 
-document.getElementById("checkoutForm")
-.addEventListener("submit", function(event) {
+document.getElementById("customerForm").addEventListener("submit", function(event) {
     event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+
+    if (!name) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    if (!/^(07|01)\d{8}$/.test(phone)) {
+        alert("Enter a valid Kenyan phone number.");
+        return;
+    }
 
     if (cart.length === 0) {
         alert("Your cart is empty.");
         return;
     }
 
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-
-    if (name.length < 2 || !/^(07|01)\d{8}$/.test(phone)) {
-        alert("Please enter valid customer details.");
-        return;
-    }
-
-    const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity, 0
-    );
+    const total = cart.reduce((sum, item) =>
+        sum + Number(item.price) * (Number(item.quantity) || 1), 0);
 
     currentOrder = {
         orderNumber: "ORD" + Date.now(),
@@ -221,59 +194,46 @@ document.getElementById("checkoutForm")
         orderDate: new Date().toLocaleString()
     };
 
-    document.getElementById("paymentPhone").textContent =
-        "Phone: " + phone;
-
-    document.getElementById("paymentAmount").textContent =
-        formatPrice(total);
-
-    document.getElementById("mpesaBox").style.display = "block";
+    document.getElementById("paymentDetails").textContent =
+        "Customer: " + name + " | Phone: " + phone +
+        " | Amount: KSh " + total;
 
     document.getElementById("checkoutForm").style.display = "none";
-
-    document.getElementById("mpesaBox").scrollIntoView({
-        behavior: "smooth"
-    });
+    document.getElementById("mpesaBox").style.display = "block";
 });
 
 function completePayment() {
     if (!currentOrder) return;
 
     currentOrder.paymentStatus = "DEMO SUCCESSFUL";
+    currentOrder.orderStatus = "Received";
 
-    let orders = JSON.parse(
-        localStorage.getItem("cafeteriaOrders") || "[]"
-    );
+    let orders = JSON.parse(localStorage.getItem("cafeteriaOrders") || "[]");
 
     orders.push(currentOrder);
 
     localStorage.setItem("cafeteriaOrders", JSON.stringify(orders));
-
     localStorage.removeItem("cafeteriaCart");
 
     document.getElementById("mpesaBox").style.display = "none";
+    document.getElementById("successBox").style.display = "block";
 
-    const success = document.getElementById("successMessage");
-    success.style.display = "block";
+    document.getElementById("successOrderNumber").textContent =
+        "Order Number: " + currentOrder.orderNumber;
 
-    success.innerHTML =
-        "<h3>Payment Successful!</h3>" +
-        "<p>Thank you, " + currentOrder.customerName + ".</p>" +
-        "<p>Order Number: " + currentOrder.orderNumber + "</p>" +
-        "<p>Amount: " + formatPrice(currentOrder.total) + "</p>" +
-        "<p>Payment Status: DEMO SUCCESSFUL</p>" +
-        "<p>Your order has been recorded.</p>" +
-        "<a href='index.html'>Return to Home</a>";
+    document.getElementById("successTotal").textContent =
+        "Total Paid: KSh " + currentOrder.total;
+
+    cart = [];
 }
 
 function failPayment() {
+    alert("Payment cancelled. Your order has not been placed.");
     document.getElementById("mpesaBox").style.display = "none";
     document.getElementById("checkoutForm").style.display = "block";
-
-    alert("DEMO: Payment failed. Your order has not been placed. You can try again.");
 }
 
-displayOrder();
+displayCart();
 </script>
 
 </body>
