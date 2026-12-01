@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | Group 6 Cafeteria</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .tracking-container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            color: #172554;
+            border-radius: 14px;
+        }
+
+        .tracking-container input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .track-button {
+            width: 100%;
+            padding: 13px;
+            background: #172554;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .order-result {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .status-step {
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: #eee;
+        }
+
+        .active-step {
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>GROUP 6 CAFETERIA</h1>
+    <p>Track Your Food Order</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">My Cart</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="track-order.html">Track Order</a>
+    </nav>
+</header>
+
+<main class="tracking-container">
+
+    <h2>Order Tracking</h2>
+    <p>Enter your order number to check your order progress.</p>
+
+    <input type="text" id="orderNumber"
+           placeholder="Example: ORD123456">
+
+    <button class="track-button" onclick="trackOrder()">
+        Track My Order
+    </button>
+
+    <div id="orderResult" class="order-result">
+        <h3>Order Details</h3>
+        <p id="customer"></p>
+        <p id="orderId"></p>
+        <p id="amount"></p>
+        <p id="payment"></p>
+
+        <h3>Preparation Progress</h3>
+
+        <div id="received" class="status-step">
+            1. Order Received
+        </div>
+
+        <div id="preparing" class="status-step">
+            2. Preparing Your Food
+        </div>
+
+        <div id="ready" class="status-step">
+            3. Order Ready
+        </div>
+
+        <div id="collected" class="status-step">
+            4. Order Collected
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p>Group 6 Cafeteria | JOOUST</p>
+</footer>
+
+<script>
+function trackOrder() {
+    const number = document.getElementById("orderNumber")
+        .value.trim();
+
+    const orders = JSON.parse(
+        localStorage.getItem("cafeteriaOrders") || "[]"
+    );
+
+    const order = orders.find(item =>
+        item.orderNumber.toLowerCase() === number.toLowerCase()
+    );
+
+    if (!order) {
+        alert("Order not found. Check your order number.");
+        return;
+    }
+
+    document.getElementById("orderResult").style.display = "block";
+
+    document.getElementById("customer").textContent =
+        "Customer: " + order.customerName;
+
+    document.getElementById("orderId").textContent =
+        "Order Number: " + order.orderNumber;
+
+    document.getElementById("amount").textContent =
+        "Total: KSh " + order.total;
+
+    document.getElementById("payment").textContent =
+        "Payment: " + order.paymentStatus;
+
+    const stages = ["received", "preparing", "ready", "collected"];
+
+    stages.forEach(stage => {
+        document.getElementById(stage).classList.remove("active-step");
+    });
+
+    const currentStatus = order.orderStatus || "Received";
+    const statusIndex = {
+        "Received": 0,
+        "Preparing": 1,
+        "Ready": 2,
+        "Collected": 3
+    }[currentStatus] ?? 0;
+
+    stages.forEach((stage, index) => {
+        if (index <= statusIndex) {
+            document.getElementById(stage)
+                .classList.add("active-step");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
