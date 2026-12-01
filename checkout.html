@@ -3,65 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Complete your food order at Group 6 Cafeteria.">
+
     <title>Checkout | Group 6 Cafeteria</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<header>
-    <h1>GROUP 6 CAFETERIA</h1>
-    <p>Fresh Food, Great Taste!</p>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="cart.html">My Cart</a>
-        <a href="checkout.html">Checkout</a>
-    </nav>
-</header>
+    <!-- HEADER -->
+    <header>
+        <h1>GROUP 6 CAFETERIA</h1>
+        <p>Complete Your Order</p>
 
-<main class="checkout-container">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">My Cart</a>
+            <a href="checkout.html">Checkout</a>
+        </nav>
+    </header>
 
-    <h2>Complete Your Order</h2>
-    <p>Enter your details below to place your order.</p>
+    <!-- CHECKOUT CONTENT -->
+    <main>
 
-    <div id="checkoutItems"></div>
+        <section class="checkout-container">
 
-    <form id="checkoutForm">
+            <h2>Customer Checkout</h2>
 
-        <label for="customerName">Full Name</label>
-        <input
-            type="text"
-            id="customerName"
-            placeholder="Enter your full name"
-            required
-        >
+            <p>Please review your order and provide your details.</p>
 
-        <label for="customerPhone">Phone Number</label>
-        <input
-            type="tel"
-            id="customerPhone"
-            placeholder="07XXXXXXXX or 01XXXXXXXX"
-            required
-        >
+            <!-- ORDER SUMMARY -->
+            <h3>Order Summary</h3>
 
-        <h3 id="checkoutTotal">Total: KSh 0</h3>
+            <div id="checkoutItems">
+                <p>Loading order summary...</p>
+            </div>
 
-        <button type="submit" class="order-btn">
-            Place Order
-        </button>
+            <h3>
+                Total Amount:
+                <span id="checkoutTotal">KSh 0</span>
+            </h3>
 
-    </form>
+            <hr style="margin:20px 0;">
 
-    <div id="orderConfirmation"></div>
+            <!-- CUSTOMER FORM -->
+            <h3>Customer Details</h3>
 
-</main>
+            <form id="checkoutForm">
 
-<footer>
-    <p>© 2026 Group 6 Cafeteria</p>
-    <p>ICB 3215 - Web Application Technologies</p>
-</footer>
+                <label for="customerName">
+                    Full Name
+                </label>
 
-<script src="script.js"></script>
+                <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    required
+                >
+
+                <label for="customerPhone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    name="customerPhone"
+                    placeholder="0712345678"
+                    pattern="(07|01)[0-9]{8}"
+                    title="Enter a valid Kenyan phone number"
+                    required
+                >
+
+                <button type="submit">
+                    Place Order
+                </button>
+
+            </form>
+
+            <!-- ORDER CONFIRMATION -->
+            <div
+                id="orderConfirmation"
+                style="display:none;"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <div style="margin-top:20px;">
+                <a href="cart.html" class="btn">
+                    Back to Cart
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; 2026 Group 6 Cafeteria Food Ordering System.
+        </p>
+
+        <p>Web Application Technologies</p>
+    </footer>
 
 </body>
 </html>
