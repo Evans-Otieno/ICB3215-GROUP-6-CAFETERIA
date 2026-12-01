@@ -3,176 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Food Menu | Group 6 Cafeteria</title>
-
+    <title>Our Menu | Group 6 Cafeteria</title>
+    <meta name="description" content="Explore delicious meals, snacks and drinks at Group 6 Cafeteria.">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-
-    <style>
-        .menu-page {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        .menu-heading {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .menu-heading h2 {
-            color: #fbbf24;
-            font-size: 30px;
-        }
-
-        .menu-heading p {
-            color: white;
-        }
-
-        .menu-search {
-            display: block;
-            width: 100%;
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            font-size: 16px;
-        }
-
-        #menuItems {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        #menuItems .food-card {
-            display: flex;
-            flex-direction: column;
-            background: white;
-            color: #172554;
-            border-radius: 12px;
-            overflow: hidden;
-            text-align: center;
-            min-width: 0;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        #menuItems .food-image {
-            width: 100%;
-            height: 190px;
-            overflow: hidden;
-        }
-
-        #menuItems .food-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        #menuItems .food-details {
-            padding: 15px;
-            flex: 1;
-        }
-
-        #menuItems .food-details h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
-        }
-
-        #menuItems .food-price {
-            color: #b45309;
-            font-size: 18px;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        #menuItems .add-cart-button {
-            width: 100%;
-            padding: 12px;
-            background: #f59e0b;
-            color: #172554;
-            border: none;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        @media(max-width: 750px) {
-            #menuItems {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-            }
-
-            #menuItems .food-image {
-                height: 140px;
-            }
-
-            #menuItems .food-details {
-                padding: 10px;
-            }
-
-            #menuItems .food-details h3 {
-                font-size: 15px;
-            }
-        }
-
-        @media(max-width: 380px) {
-            #menuItems {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
 <header>
     <h1>GROUP 6 CAFETERIA</h1>
-    <p>Delicious Food, Affordable Prices</p>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="cart.html">My Cart</a>
-        <a href="checkout.html">Checkout</a>
-        <a href="track-order.html">Track Order</a>
-        <a href="admin.html">Admin</a>
-        <a href="about.html">About Project</a>
-    </nav>
+    <p>Fresh Food, Great Taste, Happy Moments!</p>
 </header>
 
-<main class="menu-page">
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="cart.html">My Cart</a>
+    <a href="checkout.html">Checkout</a>
+    <a href="track-order.html">Track Order</a>
+    <a href="admin.html">Admin</a>
+    <a href="about.html">About Project</a>
+</nav>
 
-    <div class="menu-heading">
-        <h2>Our Food Menu</h2>
-        <p>Explore our delicious meals, snacks and drinks.</p>
-    </div>
+<main>
 
-    <input
-        type="search"
-        id="searchInput"
-        class="menu-search"
-        placeholder="Search for your favourite food..."
-    >
+    <section class="menu-section">
+        <h2>Explore Our Delicious Menu</h2>
+        <p>Choose your favourite meals, snacks and drinks.</p>
 
-    <div id="menuItems">
-        <p style="color:white;">Loading cafeteria menu...</p>
-    </div>
+        <input
+            type="search"
+            id="searchInput"
+            class="menu-search"
+            placeholder="Search for food..."
+            aria-label="Search food"
+        >
+
+        <div id="menuItems" class="food-grid">
+            <p>Loading delicious meals...</p>
+        </div>
+    </section>
 
 </main>
 
 <footer>
     <h3>GROUP 6 CAFETERIA</h3>
-    <p>Contact: 0703268941</p>
+    <p>Contact us: 0703268941</p>
     <p>
         <a href="tel:0703268941">Call Us</a> |
         <a href="https://wa.me/254703268941">WhatsApp Us</a>
     </p>
-    <p>&copy; 2026 Group 6 Cafeteria | JOOUST</p>
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="menu.html">Menu</a> |
+        <a href="cart.html">Cart</a>
+    </p>
+    <p>&copy; 2026 Group 6 Cafeteria. All Rights Reserved.</p>
 </footer>
+
+<a
+    href="https://wa.me/254703268941"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contact us on WhatsApp"
+>WhatsApp</a>
 
 </body>
 </html>
