@@ -1,212 +1,32 @@
 [
-  {
-    "id": 1,
-    "name": "Beef Pilau",
-    "price": 250,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=640"
-  },
-  {
-    "id": 2,
-    "name": "Chicken Biryani",
-    "price": 300,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=640"
-  },
-  {
-    "id": 3,
-    "name": "Ugali with Beef Stew",
-    "price": 200,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?w=640"
-  },
-  {
-    "id": 4,
-    "name": "Ugali with Sukuma Wiki",
-    "price": 100,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=640"
-  },
-  {
-    "id": 5,
-    "name": "Chapati with Beans",
-    "price": 120,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=640"
-  },
-  {
-    "id": 6,
-    "name": "Githeri",
-    "price": 120,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=640"
-  },
-  {
-    "id": 7,
-    "name": "Mukimo with Beef",
-    "price": 250,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?w=640"
-  },
-  {
-    "id": 8,
-    "name": "Vegetable Fried Rice",
-    "price": 180,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=640"
-  },
-  {
-    "id": 9,
-    "name": "Chapati with Beef Stew",
-    "price": 200,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=640"
-  },
-  {
-    "id": 10,
-    "name": "Chicken and Chips",
-    "price": 350,
-    "category": "Fast Food",
-    "image": "https://images.unsplash.com/photo-1562967914-608f82629710?w=640"
-  },
-  {
-    "id": 11,
-    "name": "Beef Samosa",
-    "price": 50,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=640"
-  },
-  {
-    "id": 12,
-    "name": "Sausages",
-    "price": 50,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1558030006-450675393462?w=640"
-  },
-  {
-    "id": 13,
-    "name": "Mandazi",
-    "price": 30,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1608198093002-ad4e005484ef?w=640"
-  },
-  {
-    "id": 14,
-    "name": "Chapati",
-    "price": 40,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=640"
-  },
-  {
-    "id": 15,
-    "name": "Bhajia",
-    "price": 100,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=640"
-  },
-  {
-    "id": 16,
-    "name": "Chips",
-    "price": 120,
-    "category": "Fast Food",
-    "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=640"
-  },
-  {
-    "id": 17,
-    "name": "Beef Burger",
-    "price": 250,
-    "category": "Fast Food",
-    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=640"
-  },
-  {
-    "id": 18,
-    "name": "Smokie",
-    "price": 40,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1558030006-450675393462?w=640"
-  },
-  {
-    "id": 19,
-    "name": "Hot Dog",
-    "price": 150,
-    "category": "Fast Food",
-    "image": "https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=640"
-  },
-  {
-    "id": 20,
-    "name": "Boiled Eggs",
-    "price": 30,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=640"
-  },
-  {
-    "id": 21,
-    "name": "Fruit Salad",
-    "price": 100,
-    "category": "Snacks",
-    "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=640"
-  },
-  {
-    "id": 22,
-    "name": "Pancakes",
-    "price": 50,
-    "category": "Breakfast",
-    "image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=640"
-  },
-  {
-    "id": 23,
-    "name": "Rice with Beef Stew",
-    "price": 220,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=640"
-  },
-  {
-    "id": 24,
-    "name": "Fish with Ugali",
-    "price": 300,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=640"
-  },
-  {
-    "id": 25,
-    "name": "Spaghetti Bolognese",
-    "price": 200,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=640"
-  },
-  {
-    "id": 26,
-    "name": "Matoke",
-    "price": 150,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?w=640"
-  },
-  {
-    "id": 27,
-    "name": "Roasted Chicken",
-    "price": 350,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=640"
-  },
-  {
-    "id": 28,
-    "name": "Potato Stew",
-    "price": 150,
-    "category": "Meals",
-    "image": "https://images.unsplash.com/photo-1547592180-85f173990554?w=640"
-  },
-  {
-    "id": 29,
-    "name": "Beef Chapati Wrap",
-    "price": 180,
-    "category": "Fast Food",
-    "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=640"
-  },
-  {
-    "id": 30,
-    "name": "Fruit Smoothie",
-    "price": 120,
-    "category": "Drinks",
-    "image": "https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=640"
-  }
+  {"id":1,"name":"Beef Pilau","price":250,"category":"Meals","image":"images/beef-pilau.jpg"},
+  {"id":2,"name":"Chicken Biryani","price":300,"category":"Meals","image":"images/chicken-biryani.jpg"},
+  {"id":3,"name":"Ugali with Beef Stew","price":200,"category":"Meals","image":"images/ugali-beef-stew.jpg"},
+  {"id":4,"name":"Ugali with Sukuma Wiki","price":100,"category":"Meals","image":"images/ugali-sukuma-wiki.jpg"},
+  {"id":5,"name":"Chapati with Beans","price":120,"category":"Meals","image":"images/chapati-beans.jpg"},
+  {"id":6,"name":"Githeri","price":120,"category":"Meals","image":"images/githeri.jpg"},
+  {"id":7,"name":"Mukimo with Beef","price":250,"category":"Meals","image":"images/vegetable-fried-rice.jpg"},
+  {"id":8,"name":"Vegetable Fried Rice","price":180,"category":"Meals","image":"images/vegetable-salad.jpg"},
+  {"id":9,"name":"Chapati with Beef Stew","price":200,"category":"Meals","image":"images/chapati-beef-stew.jpg"},
+  {"id":10,"name":"Chicken and Chips","price":350,"category":"Fast Food","image":"images/chicken-and-chips.jpg"},
+  {"id":11,"name":"Beef Samosa","price":50,"category":"Snacks","image":"images/beef-samosa.jpg"},
+  {"id":12,"name":"Sausages","price":50,"category":"Snacks","image":"images/sausages.jpg"},
+  {"id":13,"name":"Mandazi","price":30,"category":"Snacks","image":"images/mandazi.jpg"},
+  {"id":14,"name":"Chapati","price":40,"category":"Snacks","image":"images/chapati.jpg"},
+  {"id":15,"name":"Bhajia","price":100,"category":"Snacks","image":"images/bhajia.jpg"},
+  {"id":16,"name":"Chips","price":120,"category":"Fast Food","image":"images/chips.jpg"},
+  {"id":17,"name":"Beef Burger","price":250,"category":"Fast Food","image":"images/beef-burger.jpg"},
+  {"id":18,"name":"Smokie","price":40,"category":"Snacks","image":"images/smokie.jpg"},
+  {"id":19,"name":"Hot Dog","price":150,"category":"Fast Food","image":"images/sausage-snack.jpg"},
+  {"id":20,"name":"Boiled Eggs","price":30,"category":"Snacks","image":"images/boiled-eggs.jpg"},
+  {"id":21,"name":"Fruit Salad","price":100,"category":"Snacks","image":"images/fruit-salad.jpg"},
+  {"id":22,"name":"Pancakes","price":50,"category":"Breakfast","image":"images/pancakes.jpg"},
+  {"id":23,"name":"Rice with Beef Stew","price":220,"category":"Meals","image":"images/beef-chapati-wrap.jpg"},
+  {"id":24,"name":"Fish with Ugali","price":300,"category":"Meals","image":"images/roasted-chicken.jpg"},
+  {"id":25,"name":"Spaghetti Bolognese","price":200,"category":"Meals","image":"images/spaghetti-bolognese.jpg"},
+  {"id":26,"name":"Matoke","price":150,"category":"Meals","image":"images/matoke.jpg"},
+  {"id":27,"name":"Roasted Chicken","price":350,"category":"Meals","image":"images/mandazi-extra.jpg"},
+  {"id":28,"name":"Potato Stew","price":150,"category":"Meals","image":"images/cake-snack.jpg"},
+  {"id":29,"name":"Beef Chapati Wrap","price":180,"category":"Fast Food","image":"images/vegetable-fried-rice.jpg"},
+  {"id":30,"name":"Fruit Smoothie","price":120,"category":"Drinks","image":"images/fruit-smoothie.jpg"}
 ]
