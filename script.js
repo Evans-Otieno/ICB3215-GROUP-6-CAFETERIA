@@ -1,4 +1,105 @@
-/* GROUP 6 CAFETERIA
+// CHECKOUT PAGE
+
+function displayCheckout() {
+    const itemsDisplay = document.getElementById("checkoutItems");
+    const totalDisplay = document.getElementById("checkoutTotal");
+
+    if (!itemsDisplay || !totalDisplay) return;
+
+    if (cart.length === 0) {
+        itemsDisplay.innerHTML = "Your shopping cart is empty.";
+        totalDisplay.textContent = "Total: KSh 0";
+        return;
+    }
+
+    let total = 0;
+
+    itemsDisplay.innerHTML = cart.map(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        return `
+            <p>${item.name} × ${item.quantity}
+            = KSh ${subtotal}</p>
+        `;
+    }).join("");
+
+    totalDisplay.textContent = "Total: KSh " + total;
+}
+
+// VALIDATE AND PLACE ORDER
+
+const checkoutForm = document.getElementById("checkoutForm");
+
+if (checkoutForm) {
+
+    checkoutForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Your cart is empty. Please add food first.");
+            return;
+        }
+
+        const name = document.getElementById("customerName").value.trim();
+        const phone = document.getElementById("customerPhone").value.trim();
+
+        const phonePattern = /^(07|01)\d{8}$/;
+
+        if (name.length < 2) {
+            alert("Please enter your full name.");
+            return;
+        }
+
+        if (!phonePattern.test(phone)) {
+            alert("Enter a valid Kenyan phone number, e.g. 0712345678.");
+            return;
+        }
+
+        let total = cart.reduce((sum, item) =>
+            sum + item.price * item.quantity, 0
+        );
+
+        const order = {
+            orderNumber: "G6-" + Date.now(),
+            customerName: name,
+            phone: phone,
+            items: [...cart],
+            total: total,
+            date: new Date().toLocaleString()
+        };
+
+        // Save order in browser
+        let orders = JSON.parse(
+            localStorage.getItem("cafeteriaOrders")
+        ) || [];
+
+        orders.push(order);
+
+        localStorage.setItem(
+            "cafeteriaOrders",
+            JSON.stringify(orders)
+        );
+
+        // Clear cart after successful order
+        cart = [];
+        saveCart();
+
+        document.getElementById("orderConfirmation").innerHTML = `
+            <h3>Order Placed Successfully!</h3>
+            <p>Thank you, ${name}.</p>
+            <p>Your Order Number: ${order.orderNumber}</p>
+            <p>Total: KSh ${total}</p>
+            <p>Your order has been recorded.</p>
+        `;
+
+        checkoutForm.reset();
+        displayCheckout();
+    });
+}
+
+displayCheckout();/* GROUP 6 CAFETERIA
    Main JavaScript File
 */
 
