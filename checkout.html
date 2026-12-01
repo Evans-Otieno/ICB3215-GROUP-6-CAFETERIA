@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Group 6 Cafeteria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>GROUP 6 CAFETERIA</h1>
+    <p>Fresh Food, Great Taste!</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">My Cart</a>
+        <a href="checkout.html">Checkout</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+
+    <h2>Complete Your Order</h2>
+    <p>Enter your details below to place your order.</p>
+
+    <div id="checkoutItems"></div>
+
+    <form id="checkoutForm">
+
+        <label for="customerName">Full Name</label>
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="customerPhone">Phone Number</label>
+        <input
+            type="tel"
+            id="customerPhone"
+            placeholder="07XXXXXXXX or 01XXXXXXXX"
+            required
+        >
+
+        <h3 id="checkoutTotal">Total: KSh 0</h3>
+
+        <button type="submit" class="order-btn">
+            Place Order
+        </button>
+
+    </form>
+
+    <div id="orderConfirmation"></div>
+
+</main>
+
+<footer>
+    <p>© 2026 Group 6 Cafeteria</p>
+    <p>ICB 3215 - Web Application Technologies</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
