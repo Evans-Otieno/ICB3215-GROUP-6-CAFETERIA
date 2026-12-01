@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Group 6 Cafeteria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>GROUP 6 CAFETERIA</h1>
+    <p>Fresh Food, Great Taste!</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">My Cart</a>
+        <a href="checkout.html">Checkout</a>
+    </nav>
+</header>
+
+<main class="menu-container">
+
+    <h2>Explore Our Delicious Menu</h2>
+    <p class="menu-intro">
+        Discover your favourite meals at affordable prices.
+    </p>
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search for food..."
+    >
+
+    <div class="categories">
+        <button onclick="filterFood('All')">All</button>
+        <button onclick="filterFood('Meals')">Meals</button>
+        <button onclick="filterFood('Fast Food')">Fast Food</button>
+        <button onclick="filterFood('Snacks')">Snacks</button>
+        <button onclick="filterFood('Breakfast')">Breakfast</button>
+        <button onclick="filterFood('Drinks')">Drinks</button>
+    </div>
+
+    <div id="foodContainer" class="food-grid">
+        <p>Loading our delicious menu...</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Group 6 Cafeteria</p>
+    <p>ICB 3215 - Web Application Technologies</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
