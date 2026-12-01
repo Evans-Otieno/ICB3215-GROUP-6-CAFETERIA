@@ -28,5 +28,14 @@
   {"id":27,"name":"Chocolate Chip Muffin","price":350,"category":"Meals","image":"images/mandazi-extra.jpg"},
   {"id":28,"name":"Chocolate Cake","price":150,"category":"Meals","image":"images/cake-snack.jpg"},
   {"id":29,"name":"Vegetable Pilau","price":180,"category":"Fast Food","image":"images/vegetable-fried-rice.jpg"},
-  {"id":30,"name":"Strawberry Smoothie","price":120,"category":"Drinks","image":"images/fruit-smoothie.jpg"}
+  {"id":30,"name":"Strawberry Smoothie","price":120,"category":"Drinks","image":"images/fruit-smoothie.jpg"},
+  {"id":31,"name":"Tea","price":30,"category":"Drinks","image":"images/tea.jpg"},
+  {"id":32,"name":"Milk","price":50,"category":"Drinks","image":"images/milk.jpg"},
+  {"id":33,"name":"Bottled Water","price":50,"category":"Drinks","image":"images/bottled-water.jpg"},
+  {"id":34,"name":"Soda","price":60,"category":"Drinks","image":"images/soda.jpg"},
+  {"id":35,"name":"Pineapple Juice","price":100,"category":"Drinks","image":"images/pineapple-juice.jpg"},
+  {"id":36,"name":"Irish Potatoes","price":100,"category":"Meals","image":"images/irish-potatoes.jpg"},
+  {"id":37,"name":"Sweet Potatoes","price":80,"category":"Meals","image":"images/sweet-potatoes.jpg"},
+  {"id":38,"name":"Yams","price":100,"category":"Meals","image":"images/yams.jpg"},
+  {"id":39,"name":"Fresh Orange Juice","price":100,"category":"Drinks","image":"images/fresh-orange-juice.jpg"}
 ]
