@@ -3,117 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Complete your food order at Group 6 Cafeteria.">
-
     <title>Checkout | Group 6 Cafeteria</title>
-
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+
+    <style>
+        .checkout-container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            color: #172554;
+            border-radius: 12px;
+        }
+
+        .checkout-container input {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .pay-button {
+            width: 100%;
+            padding: 14px;
+            background: #168849;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .mpesa-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border: 2px solid #168849;
+            border-radius: 12px;
+            text-align: center;
+            background: #f0fff5;
+        }
+
+        .mpesa-title {
+            color: #168849;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .success-message {
+            display: none;
+            padding: 18px;
+            margin-top: 20px;
+            background: #e7f8ed;
+            border-radius: 8px;
+            color: #176b36;
+        }
+
+        .demo-note {
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <h1>GROUP 6 CAFETERIA</h1>
-        <p>Complete Your Order</p>
+<header>
+    <h1>GROUP 6 CAFETERIA</h1>
+    <p>Complete Your Order</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">My Cart</a>
+        <a href="checkout.html">Checkout</a>
+    </nav>
+</header>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="menu.html">Menu</a>
-            <a href="cart.html">My Cart</a>
-            <a href="checkout.html">Checkout</a>
-        </nav>
-    </header>
+<main>
+<section class="checkout-container">
 
-    <!-- CHECKOUT CONTENT -->
-    <main>
+    <h2>Customer Checkout</h2>
+    <p>Review your order and enter your details.</p>
 
-        <section class="checkout-container">
+    <h3>Order Summary</h3>
+    <div id="checkoutItems"></div>
 
-            <h2>Customer Checkout</h2>
+    <h3>Total Amount: <span id="checkoutTotal">KSh 0</span></h3>
 
-            <p>Please review your order and provide your details.</p>
+    <hr>
 
-            <!-- ORDER SUMMARY -->
-            <h3>Order Summary</h3>
+    <form id="checkoutForm">
 
-            <div id="checkoutItems">
-                <p>Loading order summary...</p>
-            </div>
+        <h3>Customer Details</h3>
 
-            <h3>
-                Total Amount:
-                <span id="checkoutTotal">KSh 0</span>
-            </h3>
+        <label>Full Name</label>
+        <input type="text" id="customerName"
+               placeholder="Enter your full name"
+               minlength="2" required>
 
-            <hr style="margin:20px 0;">
+        <label>M-Pesa Phone Number</label>
+        <input type="tel" id="customerPhone"
+               placeholder="0712345678"
+               pattern="(07|01)[0-9]{8}"
+               title="Enter a valid Kenyan phone number"
+               required>
 
-            <!-- CUSTOMER FORM -->
-            <h3>Customer Details</h3>
+        <button type="submit" class="pay-button">
+            Place Order & Pay
+        </button>
 
-            <form id="checkoutForm">
+    </form>
 
-                <label for="customerName">
-                    Full Name
-                </label>
+    <div class="mpesa-box" id="mpesaBox">
+        <div class="mpesa-title">M-PESA</div>
+        <h3>Payment Request</h3>
 
-                <input
-                    type="text"
-                    id="customerName"
-                    name="customerName"
-                    placeholder="Enter your full name"
-                    minlength="2"
-                    required
-                >
+        <p id="paymentPhone"></p>
+        <h2 id="paymentAmount"></h2>
 
-                <label for="customerPhone">
-                    Phone Number
-                </label>
-
-                <input
-                    type="tel"
-                    id="customerPhone"
-                    name="customerPhone"
-                    placeholder="0712345678"
-                    pattern="(07|01)[0-9]{8}"
-                    title="Enter a valid Kenyan phone number"
-                    required
-                >
-
-                <button type="submit">
-                    Place Order
-                </button>
-
-            </form>
-
-            <!-- ORDER CONFIRMATION -->
-            <div
-                id="orderConfirmation"
-                style="display:none;"
-                role="status"
-                aria-live="polite"
-            ></div>
-
-            <div style="margin-top:20px;">
-                <a href="cart.html" class="btn">
-                    Back to Cart
-                </a>
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
         <p>
-            &copy; 2026 Group 6 Cafeteria Food Ordering System.
+            A payment request has been sent to your phone.
         </p>
 
-        <p>Web Application Technologies</p>
-    </footer>
+        <p class="demo-note">
+            DEMONSTRATION ONLY — No real money will be deducted.
+            Never enter your actual M-Pesa PIN here.
+        </p>
+
+        <button class="pay-button" type="button"
+                onclick="completePayment()">
+            Simulate Successful Payment
+        </button>
+
+        <button type="button" onclick="failPayment()"
+                style="margin-top:10px;padding:10px;">
+            Simulate Failed Payment
+        </button>
+    </div>
+
+    <div class="success-message" id="successMessage"></div>
+
+    <div style="margin-top:20px;">
+        <a href="cart.html">Back to Cart</a>
+    </div>
+
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Group 6 Cafeteria Food Ordering System.</p>
+    <p>Web Application Technologies</p>
+</footer>
+
+<script>
+let cart = JSON.parse(
+    localStorage.getItem("cafeteriaCart") || "[]"
+);
+
+let currentOrder = null;
+
+function formatPrice(amount) {
+    return "KSh " + Number(amount).toLocaleString("en-KE");
+}
+
+function displayOrder() {
+    const items = document.getElementById("checkoutItems");
+    const totalElement = document.getElementById("checkoutTotal");
+
+    if (cart.length === 0) {
+        items.innerHTML = "<p>Your cart is empty. Please add food first.</p>";
+        totalElement.textContent = formatPrice(0);
+        return;
+    }
+
+    let total = 0;
+
+    items.innerHTML = cart.map(item => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        return `<p>${item.name} x ${item.quantity}
+        = ${formatPrice(subtotal)}</p>`;
+    }).join("");
+
+    totalElement.textContent = formatPrice(total);
+}
+
+document.getElementById("checkoutForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+
+    if (name.length < 2 || !/^(07|01)\d{8}$/.test(phone)) {
+        alert("Please enter valid customer details.");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    currentOrder = {
+        orderNumber: "ORD" + Date.now(),
+        customerName: name,
+        customerPhone: phone,
+        items: [...cart],
+        total: total,
+        orderDate: new Date().toLocaleString()
+    };
+
+    document.getElementById("paymentPhone").textContent =
+        "Phone: " + phone;
+
+    document.getElementById("paymentAmount").textContent =
+        formatPrice(total);
+
+    document.getElementById("mpesaBox").style.display = "block";
+
+    document.getElementById("checkoutForm").style.display = "none";
+
+    document.getElementById("mpesaBox").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+function completePayment() {
+    if (!currentOrder) return;
+
+    currentOrder.paymentStatus = "DEMO SUCCESSFUL";
+
+    let orders = JSON.parse(
+        localStorage.getItem("cafeteriaOrders") || "[]"
+    );
+
+    orders.push(currentOrder);
+
+    localStorage.setItem("cafeteriaOrders", JSON.stringify(orders));
+
+    localStorage.removeItem("cafeteriaCart");
+
+    document.getElementById("mpesaBox").style.display = "none";
+
+    const success = document.getElementById("successMessage");
+    success.style.display = "block";
+
+    success.innerHTML =
+        "<h3>Payment Successful!</h3>" +
+        "<p>Thank you, " + currentOrder.customerName + ".</p>" +
+        "<p>Order Number: " + currentOrder.orderNumber + "</p>" +
+        "<p>Amount: " + formatPrice(currentOrder.total) + "</p>" +
+        "<p>Payment Status: DEMO SUCCESSFUL</p>" +
+        "<p>Your order has been recorded.</p>" +
+        "<a href='index.html'>Return to Home</a>";
+}
+
+function failPayment() {
+    document.getElementById("mpesaBox").style.display = "none";
+    document.getElementById("checkoutForm").style.display = "block";
+
+    alert("DEMO: Payment failed. Your order has not been placed. You can try again.");
+}
+
+displayOrder();
+</script>
 
 </body>
 </html>
