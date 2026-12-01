@@ -408,3 +408,17 @@ a {
         align-items: flex-start;
     }
 }
+.cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 50px;
+    background: #f59e0b;
+    color: #172554;
+    font-size: 12px;
+    font-weight: bold;
+}
