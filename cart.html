@@ -3,54 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Cart | Group 6 Cafeteria</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<header>
-    <h1>GROUP 6 CAFETERIA</h1>
-    <p>Fresh Food, Great Taste!</p>
+    <!-- HEADER -->
+    <header>
+        <h1>GROUP 6 CAFETERIA</h1>
+        <p>Your Shopping Cart</p>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="cart.html">My Cart</a>
-        <a href="checkout.html">Checkout</a>
-    </nav>
-</header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">My Cart</a>
+            <a href="checkout.html">Checkout</a>
+        </nav>
+    </header>
 
-<main class="cart-container">
+    <!-- CART CONTENT -->
+    <main>
 
-    <h2>My Shopping Cart</h2>
+        <section class="cart-container">
 
-    <div id="cartItems"></div>
+            <h2>My Shopping Cart</h2>
 
-    <div class="cart-summary">
-        <h3>Order Summary</h3>
+            <p>Review your selected food items below.</p>
 
+            <!-- CART ITEMS APPEAR HERE -->
+            <div id="cartItems">
+                <p>Loading your cart...</p>
+            </div>
+
+            <!-- TOTAL -->
+            <div class="cart-total">
+                <p>
+                    Total:
+                    <span id="cartTotal">KSh 0</span>
+                </p>
+            </div>
+
+            <!-- CART ACTIONS -->
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:25px;">
+
+                <a href="menu.html" class="btn">
+                    Continue Shopping
+                </a>
+
+                <a href="checkout.html" class="btn">
+                    Proceed to Checkout
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
         <p>
-            Total:
-            <strong id="cartTotal">KSh 0</strong>
+            &copy; 2026 Group 6 Cafeteria Food Ordering System.
         </p>
 
-        <a href="checkout.html" class="order-btn">
-            Proceed to Checkout
-        </a>
-
-        <br><br>
-
-        <a href="menu.html">Continue Shopping</a>
-    </div>
-
-</main>
-
-<footer>
-    <p>© 2026 Group 6 Cafeteria</p>
-    <p>ICB 3215 - Web Application Technologies</p>
-</footer>
-
-<script src="script.js"></script>
+        <p>Web Application Technologies</p>
+    </footer>
 
 </body>
 </html>
